@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elli-world-v7';
+const CACHE_NAME = 'elli-world-v8';
 const STATIC_ASSETS = [
     './',
     './index.html',
