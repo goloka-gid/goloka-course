@@ -1,0 +1,72 @@
+/* ============================================================
+   desktop-fix.css — фиксы для просмотра на ПК
+   Подключается в index.html ПОСЛЕ style.css:
+   <link rel="stylesheet" href="style.css?v=1.01">
+   <link rel="stylesheet" href="desktop-fix.css?v=1">
+   ============================================================ */
+
+/* 1. Ограничиваем ширину контента в режиме чтения
+      На ПК без этого текст и картинки растягиваются на 1200-1920px,
+      что выглядит непрофессионально и неудобно читать. */
+#scroll-box > div {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 2. Капаем размер картинок и видео внутри истории
+      width:100% остаётся для мобильных, max-width ограничивает по ширине на ПК,
+      max-height гарантирует что картинка влезает в экран по высоте */
+.book-media {
+    width: 100%;
+    max-width: 500px;
+    max-height: 70vh;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    /* сохраняем остальные стили из style.css */
+    border-radius: 16px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border: 4px solid white;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Картинки ВНУТРИ текста истории — чуть меньше, чтобы не разрывать чтение */
+.magic-text .book-media {
+    max-width: 450px;
+    max-height: 60vh;
+}
+
+/* 4. Главная картинка дня (#main-image) — может быть чуть крупнее */
+#main-image.book-media {
+    max-width: 520px;
+    max-height: 75vh;
+}
+
+/* 5. На очень узких экранах (телефон) ограничения не мешают —
+      width:100% с max-width:500px просто означает "до 500px или ширина экрана".
+      Так что на мобильном ничего не меняется. */
+
+/* 6. На средних экранах (планшет) — чуть шире для баланса */
+@media (min-width: 900px) {
+    #scroll-box > div {
+        max-width: 760px;
+    }
+}
+
+@media (min-width: 1200px) {
+    #scroll-box > div {
+        max-width: 800px;
+    }
+    .book-media {
+        max-width: 550px;
+    }
+    .magic-text .book-media {
+        max-width: 500px;
+    }
+    #main-image.book-media {
+        max-width: 580px;
+    }
+}
